@@ -1,0 +1,54 @@
+@page "/templates"
+
+<PageTitle>Template Catalog</PageTitle>
+
+<FluentStack Orientation="Orientation.Vertical" HorizontalGap="12">
+    <FluentLabel Typo="Typography.PaneHeader">Template Catalog</FluentLabel>
+    <FluentLabel>Fluent UI template starter list sourced from <code>agent-samples</code> and <code>workflow-samples</code>.</FluentLabel>
+
+    <FluentGrid Spacing="2">
+        @foreach (var templateSection in sections)
+        {
+            <FluentGridItem xs="12" md="6">
+                <FluentCard>
+                    <FluentStack Orientation="Orientation.Vertical" HorizontalGap="8">
+                        <FluentLabel Typo="Typography.PaneHeader">@templateSection.Title</FluentLabel>
+                        @foreach (var template in templateSection.Templates)
+                        {
+                            <FluentAnchor Href="@template.Href" Target="_blank">@template.Name</FluentAnchor>
+                        }
+                    </FluentStack>
+                </FluentCard>
+            </FluentGridItem>
+        }
+    </FluentGrid>
+
+    <FluentAnchor Appearance="Appearance.Neutral" Href="/">Back to chat</FluentAnchor>
+</FluentStack>
+
+@code {
+    private static readonly TemplateSection[] sections =
+    [
+        new(
+            "Agent Templates",
+            [
+                new("OpenAI", "https://github.com/rizwan-saddal/agent-framework/blob/main/agent-samples/openai/OpenAI.yaml"),
+                new("OpenAI Chat", "https://github.com/rizwan-saddal/agent-framework/blob/main/agent-samples/openai/OpenAIChat.yaml"),
+                new("OpenAI Responses", "https://github.com/rizwan-saddal/agent-framework/blob/main/agent-samples/openai/OpenAIResponses.yaml"),
+                new("Azure OpenAI", "https://github.com/rizwan-saddal/agent-framework/blob/main/agent-samples/azure/AzureOpenAI.yaml"),
+                new("Azure OpenAI Chat", "https://github.com/rizwan-saddal/agent-framework/blob/main/agent-samples/azure/AzureOpenAIChat.yaml"),
+                new("Foundry Agent", "https://github.com/rizwan-saddal/agent-framework/blob/main/agent-samples/foundry/FoundryAgent.yaml"),
+            ]),
+        new(
+            "Workflow Templates",
+            [
+                new("Customer Support", "https://github.com/rizwan-saddal/agent-framework/blob/main/workflow-samples/CustomerSupport.yaml"),
+                new("Deep Research", "https://github.com/rizwan-saddal/agent-framework/blob/main/workflow-samples/DeepResearch.yaml"),
+                new("Marketing", "https://github.com/rizwan-saddal/agent-framework/blob/main/workflow-samples/Marketing.yaml"),
+                new("Math Chat", "https://github.com/rizwan-saddal/agent-framework/blob/main/workflow-samples/MathChat.yaml"),
+            ])
+    ];
+
+    private sealed record TemplateSection(string Title, TemplateItem[] Templates);
+    private sealed record TemplateItem(string Name, string Href);
+}
